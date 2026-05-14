@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Site Visit Intelligence staged product board for Unshakeable Builders</title>
+  <desc id="desc">A dark technical dashboard board showing a field visit tool, notes, photo capture, sync state, and summary panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070807"/>
+      <stop offset="0.52" stop-color="#10120f"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e8fa3" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6e8fa3" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#efefea" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+  <rect width="1600" height="1100" fill="url(#grid)"/>
+  <circle cx="1345" cy="115" r="260" fill="#6e8fa3" opacity="0.08"/>
+  <circle cx="110" cy="965" r="320" fill="#7d8b79" opacity="0.09"/>
+
+  <g transform="translate(74 70)">
+    <text x="0" y="0" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="18">DEMO LAB</text>
+    <text x="1160" y="0" fill="#efefea" opacity="0.62" font-family="Arial, sans-serif" font-size="15" letter-spacing="5">PRODUCT SYSTEM / FIELD OPS</text>
+  </g>
+
+  <g transform="translate(74 156)">
+    <text x="0" y="0" fill="#6e8fa3" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="8">SITE VISIT INTELLIGENCE</text>
+    <text x="0" y="82" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="72" font-weight="650" letter-spacing="-2">Unshakeable</text>
+    <text x="0" y="158" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="72" font-weight="650" letter-spacing="-2">Builders</text>
+    <text x="0" y="218" fill="#efefea" opacity="0.62" font-family="Arial, sans-serif" font-size="23">Field notes + visit summaries.</text>
+  </g>
+
+  <g transform="translate(74 468)">
+    <rect width="330" height="122" fill="#10110f" stroke="#efefea" stroke-opacity="0.14"/>
+    <text x="28" y="42" fill="#efefea" opacity="0.52" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">SYNC STATUS</text>
+    <text x="28" y="88" fill="#7d8b79" font-family="Arial, sans-serif" font-size="34" font-weight="650">Offline-ready</text>
+    <rect x="0" y="154" width="330" height="122" fill="#10110f" stroke="#efefea" stroke-opacity="0.14"/>
+    <text x="28" y="196" fill="#efefea" opacity="0.52" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">SITE PACKAGE</text>
+    <text x="28" y="242" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="34" font-weight="650">Notes + photos</text>
+    <rect x="0" y="308" width="330" height="122" fill="#10110f" stroke="#efefea" stroke-opacity="0.14"/>
+    <text x="28" y="350" fill="#efefea" opacity="0.52" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">OUTPUT</text>
+    <text x="28" y="396" fill="#6e8fa3" font-family="Arial, sans-serif" font-size="34" font-weight="650">Visit summary</text>
+  </g>
+
+  <g transform="translate(520 132)" filter="url(#soft)">
+    <rect width="990" height="792" rx="0" fill="#efefea"/>
+    <rect x="18" y="18" width="954" height="756" fill="#f8f8f5" stroke="#050505" stroke-opacity="0.12"/>
+    <rect x="18" y="18" width="954" height="64" fill="#0b0b0a"/>
+    <circle cx="52" cy="50" r="7" fill="#b58a4a"/>
+    <circle cx="76" cy="50" r="7" fill="#7d8b79"/>
+    <circle cx="100" cy="50" r="7" fill="#6e8fa3"/>
+    <text x="142" y="55" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="14" letter-spacing="6">UNSHAKEABLE BUILDERS / SITE VISIT</text>
+    <rect x="54" y="124" width="260" height="604" fill="#11120f"/>
+    <text x="82" y="172" fill="#6e8fa3" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5">CURRENT VISIT</text>
+    <text x="82" y="226" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="36" font-weight="650">Lot 18</text>
+    <text x="82" y="267" fill="#efefea" opacity="0.58" font-family="Arial, sans-serif" font-size="18">Foundation walk</text>
+    <rect x="82" y="322" width="204" height="58" fill="#1f201d" stroke="#efefea" stroke-opacity="0.12"/>
+    <text x="108" y="358" fill="#efefea" font-family="Arial, sans-serif" font-size="16">Notes</text>
+    <rect x="82" y="398" width="204" height="58" fill="#1f201d" stroke="#efefea" stroke-opacity="0.12"/>
+    <text x="108" y="434" fill="#efefea" font-family="Arial, sans-serif" font-size="16">Photos</text>
+    <rect x="82" y="474" width="204" height="58" fill="#6e8fa3" opacity="0.9"/>
+    <text x="108" y="510" fill="#050505" font-family="Arial, sans-serif" font-size="16" font-weight="700">Summary</text>
+
+    <rect x="354" y="124" width="570" height="166" fill="#ffffff" stroke="#0b0b0a" stroke-opacity="0.1"/>
+    <text x="386" y="172" fill="#0b0b0a" font-family="Arial, sans-serif" font-size="32" font-weight="650">Foundation notes</text>
+    <text x="386" y="214" fill="#0b0b0a" opacity="0.55" font-family="Arial, sans-serif" font-size="18">Crack location, access condition, follow-up items, and weather context.</text>
+    <rect x="386" y="244" width="168" height="10" fill="url(#blue)"/>
+    <rect x="354" y="322" width="270" height="188" fill="#ffffff" stroke="#0b0b0a" stroke-opacity="0.1"/>
+    <text x="386" y="370" fill="#0b0b0a" font-family="Arial, sans-serif" font-size="22" font-weight="650">Photo evidence</text>
+    <rect x="386" y="406" width="74" height="62" fill="#d7d8d2"/>
+    <rect x="476" y="406" width="74" height="62" fill="#bfc3bd"/>
+    <rect x="566" y="406" width="34" height="62" fill="#92988f"/>
+    <rect x="654" y="322" width="270" height="188" fill="#ffffff" stroke="#0b0b0a" stroke-opacity="0.1"/>
+    <text x="686" y="370" fill="#0b0b0a" font-family="Arial, sans-serif" font-size="22" font-weight="650">Comparison</text>
+    <path d="M690 450h188" stroke="#0b0b0a" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M690 450c38-34 75-22 112-44s71-18 112-62" fill="none" stroke="#6e8fa3" stroke-width="5"/>
+    <rect x="354" y="542" width="570" height="186" fill="#10110f"/>
+    <text x="386" y="594" fill="#6e8fa3" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="5">VISIT SUMMARY</text>
+    <text x="386" y="650" fill="#f8f8f5" font-family="Arial, sans-serif" font-size="30" font-weight="650">Ready for review</text>
+    <text x="386" y="692" fill="#efefea" opacity="0.58" font-family="Arial, sans-serif" font-size="18">3 notes, 8 photos, 2 follow-up items</text>
+  </g>
+
+  <g transform="translate(74 1000)">
+    <text x="0" y="0" fill="#efefea" opacity="0.54" font-family="Arial, sans-serif" font-size="14" letter-spacing="6">OFFLINE CAPTURE / IMAGE EVIDENCE / SUMMARY SYSTEM / SUPABASE SYNC</text>
+  </g>
+</svg>
