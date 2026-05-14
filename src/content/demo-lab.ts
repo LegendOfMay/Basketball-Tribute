@@ -97,7 +97,7 @@ export const projects: Project[] = [
     image: './demo-lab/Section2.png',
     imageAlt: 'Satchel Howard mortgage lender website screenshot',
     imageFit: 'contain',
-    imageSurface: 'light',
+    imageSurface: 'dark',
     video: './demo-lab/satchel-howard-preview.mp4',
   },
   {
