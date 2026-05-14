@@ -45,6 +45,17 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
         <h3>{project.name}</h3>
         <p>{project.thesis}</p>
         <ProjectServices services={project.services} />
+        {project.deployUrl && (
+          <a
+            className="primary-link"
+            href={project.deployUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Launch
+            <span>&#8599;</span>
+          </a>
+        )}
       </div>
       <figure className={figureClassName}>
         {project.video ? (

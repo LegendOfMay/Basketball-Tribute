@@ -21,6 +21,7 @@ export type Project = {
   imageFit?: 'cover' | 'contain';
   imageSurface?: 'dark' | 'light';
   video?: string;
+  deployUrl?: string;
 };
 
 export const storyChapters: StoryChapter[] = [
@@ -112,6 +113,7 @@ export const projects: Project[] = [
     imageAlt: 'Site Visit Intelligence staged product board for Unshakeable Builders',
     imageFit: 'contain',
     imageSurface: 'dark',
+    deployUrl: 'https://site-visit-intelligence.bolt.host',
   },
   {
     id: 'raventone-infrastructure',
