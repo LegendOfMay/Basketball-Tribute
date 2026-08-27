@@ -1,9 +1,20 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { storyChapters, projects, proofMetrics, type Project } from '@/content/demo-lab';
+import {
+  capabilitySteps,
+  projects,
+  storyChapters,
+  type Project,
+} from '@/content/demo-lab';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const IDLE_RESET_MS = 75_000;
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 function DemoLabWordmark() {
   return (
@@ -21,7 +32,7 @@ function DemoLabWordmark() {
 
 function ProjectServices({ services }: { services: string[] }) {
   return (
-    <ul className="service-list" aria-label="Services">
+    <ul className="service-list" aria-label="Capabilities demonstrated">
       {services.map((service) => (
         <li key={service}>{service}</li>
       ))}
@@ -29,31 +40,29 @@ function ProjectServices({ services }: { services: string[] }) {
   );
 }
 
-function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
+function ProjectDetail({ project }: { project: Project }) {
   const figureClassName = [
     project.imageFit === 'cover' ? 'image-cover' : 'image-contained',
     project.imageSurface === 'light' ? 'image-surface-light' : 'image-surface-dark',
   ].join(' ');
 
   return (
-    <aside className="project-detail" aria-label={`${project.name} case study`}>
-      <button className="detail-close" type="button" onClick={onClose}>
-        Close
-      </button>
+    <aside className="project-detail" aria-label={`${project.name} proof story`}>
       <div className="detail-copy">
         <p className="section-kicker">{project.category}</p>
         <h3>{project.name}</h3>
+        {project.disclaimer && <p className="prototype-label">{project.disclaimer}</p>}
         <p>{project.thesis}</p>
         <ProjectServices services={project.services} />
-        {project.deployUrl && (
+        {project.assetUrl && project.assetLabel && (
           <a
             className="primary-link"
-            href={project.deployUrl}
+            href={project.assetUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Launch
-            <span>&#8599;</span>
+            {project.assetLabel}
+            <span aria-hidden="true">&#8599;</span>
           </a>
         )}
       </div>
@@ -86,6 +95,8 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 export default function DemoLabExperience() {
   const storyRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
+  const activeChapterRef = useRef(0);
+  const [activeChapter, setActiveChapter] = useState(0);
   const [selectedProjectId, setSelectedProjectId] = useState(projects[0].id);
   const selectedProject = useMemo(
     () => projects.find((project) => project.id === selectedProjectId) ?? projects[0],
@@ -97,14 +108,72 @@ export default function DemoLabExperience() {
     const target = document.getElementById(id);
     if (!target) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     window.history.replaceState(null, '', `#${id}`);
   };
 
+  const scrollToChapter = (index: number) => {
+    const story = storyRef.current;
+    if (!story) return;
+
+    const storyTop = window.scrollY + story.getBoundingClientRect().top;
+    const scrollableDistance = Math.max(0, story.offsetHeight - window.innerHeight);
+    const progress = storyChapters.length > 1 ? index / (storyChapters.length - 1) : 0;
+
+    window.scrollTo({
+      top: storyTop + scrollableDistance * progress,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  };
+
+  const resetExperience = () => {
+    setSelectedProjectId(projects[0].id);
+    activeChapterRef.current = 0;
+    setActiveChapter(0);
+    window.history.replaceState(null, '', window.location.pathname);
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    document.body.style.scrollBehavior = 'auto';
+    const jumpToTop = () => {
+      root.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
+    };
+    jumpToTop();
+    window.requestAnimationFrame(() => {
+      jumpToTop();
+      window.requestAnimationFrame(jumpToTop);
+    });
+  };
+
   useEffect(() => {
-    document.title = 'Demo Lab | Digital Credibility Wall';
+    document.title = 'Demo Lab | Practical software for operational teams';
   }, []);
+
+  useEffect(() => {
+    let idleTimer = window.setTimeout(resetExperience, IDLE_RESET_MS);
+    const activityEvents: Array<keyof WindowEventMap> = [
+      'pointerdown',
+      'keydown',
+      'touchstart',
+      'wheel',
+    ];
+    const restartIdleTimer = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(resetExperience, IDLE_RESET_MS);
+    };
+
+    activityEvents.forEach((eventName) => {
+      window.addEventListener(eventName, restartIdleTimer, { passive: true });
+    });
+
+    return () => {
+      window.clearTimeout(idleTimer);
+      activityEvents.forEach((eventName) => {
+        window.removeEventListener(eventName, restartIdleTimer);
+      });
+    };
+  });
 
   useEffect(() => {
     const story = storyRef.current;
@@ -117,6 +186,17 @@ export default function DemoLabExperience() {
       ? gsap.quickSetter(progressRef.current, 'scaleX')
       : undefined;
     let timeline: gsap.core.Timeline | undefined;
+
+    const updateActiveChapter = (progress: number) => {
+      const nextChapter = Math.min(
+        storyChapters.length - 1,
+        Math.floor(progress * storyChapters.length)
+      );
+      if (nextChapter !== activeChapterRef.current) {
+        activeChapterRef.current = nextChapter;
+        setActiveChapter(nextChapter);
+      }
+    };
 
     const resetStoryAnimation = () => {
       timeline?.kill();
@@ -145,6 +225,7 @@ export default function DemoLabExperience() {
           scrub: 0.9,
           onUpdate: (self) => {
             if (progressSetter) progressSetter(self.progress);
+            updateActiveChapter(self.progress);
           },
         },
       });
@@ -165,13 +246,13 @@ export default function DemoLabExperience() {
 
         timeline?.fromTo(
           image,
-          { scale: 1.1, rotate: index % 2 === 0 ? -1.5 : 1.5 },
+          { scale: 1.08, rotate: index % 2 === 0 ? -1 : 1 },
           { scale: 1, rotate: 0, duration: 0.42, ease: 'power1.out' },
           position
         );
         timeline?.fromTo(
           copy,
-          { y: 32, autoAlpha: 0.35 },
+          { y: 24, autoAlpha: 0.74 },
           { y: 0, autoAlpha: 1, duration: 0.22, ease: 'power2.out' },
           position + 0.03
         );
@@ -210,12 +291,14 @@ export default function DemoLabExperience() {
 
   return (
     <div id="top" className="experience-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="noise-layer" aria-hidden="true" />
       <nav className="top-nav" aria-label="Primary">
         <DemoLabWordmark />
         <div className="nav-actions">
-          <a href="#story" onClick={(event) => scrollToSection(event, 'story')}>Story</a>
-          <a href="#browse" onClick={(event) => scrollToSection(event, 'browse')}>Browse work</a>
+          <a href="#story" onClick={(event) => scrollToSection(event, 'story')}>How we work</a>
+          <a href="#browse" onClick={(event) => scrollToSection(event, 'browse')}>Explore solutions</a>
+          <button type="button" onClick={resetExperience}>Start over</button>
         </div>
       </nav>
 
@@ -223,45 +306,53 @@ export default function DemoLabExperience() {
         <div ref={progressRef} className="progress-fill" />
       </div>
 
-      <main>
+      <main id="main-content">
         <section className="hero-installation" aria-labelledby="hero-title">
           <div className="hero-meta">
-            <span>Expo installation / portfolio system</span>
-            <span>Strategy. Design. Engineering.</span>
+            <span>Industry Day / interactive experience</span>
+            <span>Practical software for operational teams</span>
           </div>
           <div className="hero-grid">
             <div className="hero-copy">
-              <p className="section-kicker">Demo Lab digital credibility wall</p>
-              <h1 id="hero-title">A guided portfolio that behaves like proof.</h1>
+              <p className="section-kicker">Demo Lab / Operational software</p>
+              <h1 id="hero-title">Your in-house software team, without the overhead.</h1>
               <p>
-                Built for large monitors, tablet displays, and business-expo conversations where
-                the first impression has to carry the room.
+                We learn how work gets done, connect fragmented information, and build practical
+                systems that improve coordination, visibility, and reporting.
               </p>
               <a className="primary-link" href="#story" onClick={(event) => scrollToSection(event, 'story')}>
-                Begin the sequence
+                Explore how we work
                 <span aria-hidden="true">+</span>
               </a>
             </div>
-            <div className="hero-media-shell">
-              <img src="./demo-lab/brand-hero.jpg" alt="Demo Lab brand world board" />
+            <div className="hero-media-shell hero-product-proof">
+              <img
+                src="./demo-lab/readiness-overview.jpg"
+                alt="Capital Project Readiness Hub showing connected operational project records"
+              />
+              <div className="hero-proof-label">
+                <span>Proof in practice</span>
+                <strong>Capital Project Readiness Hub</strong>
+                <small>Representative prototype · Sample operational data</small>
+              </div>
             </div>
           </div>
         </section>
 
-        <section ref={storyRef} id="story" className="story-stage" aria-label="Guided portfolio story">
+        <section ref={storyRef} id="story" className="story-stage" aria-label="How Demo Lab works">
           <div className="story-pin">
             {storyChapters.map((chapter, index) => (
               <article
                 className={`story-panel story-panel-${chapter.alignment}`}
                 key={chapter.title}
-                aria-label={`Story chapter ${index + 1}: ${chapter.title}`}
+                aria-label={`Chapter ${index + 1}: ${chapter.title}`}
               >
                 <div className="chapter-copy">
                   <p className="section-kicker">{chapter.eyebrow}</p>
                   <h2>{chapter.title}</h2>
                   <p>{chapter.body}</p>
                 </div>
-                <figure className="chapter-figure">
+                <figure className={chapter.mediaFit === 'contain' ? 'chapter-figure image-contained' : 'chapter-figure'}>
                   <img className="chapter-image" src={chapter.media} alt={chapter.mediaAlt} />
                 </figure>
                 <div className="chapter-metric">
@@ -270,32 +361,48 @@ export default function DemoLabExperience() {
                 </div>
               </article>
             ))}
+
+            <nav className="story-chapter-nav" aria-label="How we work chapters">
+              {storyChapters.map((chapter, index) => (
+                <button
+                  key={chapter.eyebrow}
+                  type="button"
+                  className={index === activeChapter ? 'is-active' : undefined}
+                  onClick={() => scrollToChapter(index)}
+                  aria-current={index === activeChapter ? 'step' : undefined}
+                  aria-label={`Go to ${chapter.eyebrow.split('/')[1]?.trim()}`}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <small>{chapter.eyebrow.split('/')[1]?.trim()}</small>
+                </button>
+              ))}
+            </nav>
           </div>
         </section>
 
         <section id="browse" className="browse-section" aria-labelledby="browse-title">
           <div className="browse-header">
             <div>
-              <p className="section-kicker">Browse mode unlocked</p>
-              <h2 id="browse-title">Select the proof story that matches the conversation.</h2>
+              <p className="section-kicker">Proof in practice</p>
+              <h2 id="browse-title">Explore the work that matches the conversation.</h2>
             </div>
             <p>
-              The wall becomes a tactile project browser after the guided sequence. Each project
-              opens as a focused takeover instead of a crowded grid.
+              Start with the representative Capital Project Readiness Hub, then explore how Demo
+              Lab assesses, implements, documents, and supports practical operational software.
             </p>
           </div>
 
-          <div className="metric-strip" aria-label="Portfolio system metrics">
-            {proofMetrics.map((metric) => (
-              <div key={metric.label}>
-                <span>{metric.value}</span>
-                <small>{metric.label}</small>
+          <div className="metric-strip" aria-label="Demo Lab delivery path">
+            {capabilitySteps.map((step) => (
+              <div key={step.label}>
+                <span>{step.value}</span>
+                <small>{step.label}</small>
               </div>
             ))}
           </div>
 
           <div className="project-wall">
-            <div className="project-index" role="list" aria-label="Projects">
+            <div className="project-index" role="list" aria-label="Solutions and delivery proof">
               {projects.map((project) => (
                 <button
                   key={project.id}
@@ -310,10 +417,16 @@ export default function DemoLabExperience() {
                 </button>
               ))}
             </div>
-            <ProjectDetail project={selectedProject} onClose={() => setSelectedProjectId(projects[0].id)} />
+            <ProjectDetail project={selectedProject} />
           </div>
         </section>
       </main>
+
+      <footer className="experience-footer">
+        <DemoLabWordmark />
+        <p>Practical custom software for public-sector, utility, infrastructure, and operational teams.</p>
+        <button type="button" onClick={resetExperience}>Return to beginning</button>
+      </footer>
     </div>
   );
 }
